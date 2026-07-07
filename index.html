@@ -1,0 +1,355 @@
+<title>Fresh Tide — 4-Man GIM Gameplan</title>
+<style>
+  :root {
+    --paper: #eef0ea;
+    --paper-raised: #ffffff;
+    --ink: #1d2530;
+    --ink-soft: #4a5568;
+    --line: #cfd4c8;
+    --gold: #9a7420;
+    --gold-strong: #7d5c12;
+    --teal: #2e6f62;
+    --teal-soft: #e2ece8;
+    --hc-red: #a03d34;
+    --hc-red-soft: #f2e3e0;
+    --chip-bg: #e4e7dd;
+    --code-bg: #e7eae1;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #131a24;
+      --paper-raised: #1b2431;
+      --ink: #e5e2d8;
+      --ink-soft: #a6a89e;
+      --line: #2d3947;
+      --gold: #d3a94e;
+      --gold-strong: #e5c476;
+      --teal: #5fae9c;
+      --teal-soft: #1c3730;
+      --hc-red: #d07a6e;
+      --hc-red-soft: #3a2320;
+      --chip-bg: #232f3e;
+      --code-bg: #1e2937;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #131a24;
+    --paper-raised: #1b2431;
+    --ink: #e5e2d8;
+    --ink-soft: #a6a89e;
+    --line: #2d3947;
+    --gold: #d3a94e;
+    --gold-strong: #e5c476;
+    --teal: #5fae9c;
+    --teal-soft: #1c3730;
+    --hc-red: #d07a6e;
+    --hc-red-soft: #3a2320;
+    --chip-bg: #232f3e;
+    --code-bg: #1e2937;
+  }
+  :root[data-theme="light"] {
+    --paper: #eef0ea;
+    --paper-raised: #ffffff;
+    --ink: #1d2530;
+    --ink-soft: #4a5568;
+    --line: #cfd4c8;
+    --gold: #9a7420;
+    --gold-strong: #7d5c12;
+    --teal: #2e6f62;
+    --teal-soft: #e2ece8;
+    --hc-red: #a03d34;
+    --hc-red-soft: #f2e3e0;
+    --chip-bg: #e4e7dd;
+    --code-bg: #e7eae1;
+  }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Segoe UI", "Trebuchet MS", system-ui, sans-serif;
+    line-height: 1.6;
+    font-size: 16px;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 3rem 1.25rem 5rem; }
+
+  h1, h2, h3 { font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif; text-wrap: balance; }
+  h1 { font-size: 2.6rem; line-height: 1.1; margin: 0.5rem 0 1rem; }
+  h2 { font-size: 1.7rem; margin: 0 0 0.25rem; }
+  h3 { font-size: 1.15rem; margin: 1.6rem 0 0.5rem; color: var(--gold-strong); }
+  p { margin: 0.7rem 0; max-width: 68ch; }
+  li { margin: 0.35rem 0; }
+  ul { padding-left: 1.3rem; }
+  strong { color: var(--gold-strong); font-weight: 600; }
+  em { color: var(--ink); }
+
+  .eyebrow {
+    text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.72rem;
+    color: var(--teal); font-weight: 600;
+  }
+  .lede { font-size: 1.12rem; color: var(--ink-soft); max-width: 62ch; }
+
+  header.hero { border-bottom: 3px double var(--gold); padding-bottom: 1.75rem; margin-bottom: 2.5rem; }
+  .hero-meta { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.25rem; }
+  .chip {
+    background: var(--chip-bg); border: 1px solid var(--line); border-radius: 2px;
+    padding: 0.2rem 0.65rem; font-size: 0.8rem; color: var(--ink-soft); white-space: nowrap;
+  }
+
+  section.phase { margin: 3rem 0; }
+  .phase-head { display: flex; align-items: baseline; gap: 0.9rem; border-bottom: 1px solid var(--line); padding-bottom: 0.6rem; margin-bottom: 1rem; }
+  .phase-tag {
+    font-family: "Palatino Linotype", Palatino, Georgia, serif;
+    color: var(--gold); font-size: 1.05rem; white-space: nowrap; letter-spacing: 0.05em;
+  }
+  .phase-sub { color: var(--ink-soft); font-size: 0.9rem; margin-top: 0.1rem; }
+
+  .callout {
+    border-left: 3px solid var(--teal); background: var(--teal-soft);
+    padding: 0.8rem 1.1rem; margin: 1.2rem 0; border-radius: 0 3px 3px 0;
+  }
+  .callout.hc { border-left-color: var(--hc-red); background: var(--hc-red-soft); }
+  .callout p { margin: 0.3rem 0; }
+  .callout .label {
+    text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.7rem; font-weight: 700;
+    color: var(--teal); display: block; margin-bottom: 0.2rem;
+  }
+  .callout.hc .label { color: var(--hc-red); }
+
+  .roles { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; margin: 1.25rem 0; }
+  .role {
+    background: var(--paper-raised); border: 1px solid var(--line); border-top: 3px solid var(--gold);
+    padding: 1rem 1.1rem; border-radius: 3px;
+  }
+  .role h4 { margin: 0 0 0.2rem; font-family: "Palatino Linotype", Palatino, Georgia, serif; font-size: 1.05rem; }
+  .role .who { font-size: 0.78rem; color: var(--teal); text-transform: uppercase; letter-spacing: 0.1em; }
+  .role p { font-size: 0.9rem; color: var(--ink-soft); margin: 0.45rem 0 0; }
+
+  .table-scroll { overflow-x: auto; margin: 1.25rem 0; border: 1px solid var(--line); border-radius: 3px; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.9rem; background: var(--paper-raised); }
+  th {
+    text-align: left; text-transform: uppercase; letter-spacing: 0.09em; font-size: 0.7rem;
+    color: var(--ink-soft); padding: 0.6rem 0.85rem; border-bottom: 2px solid var(--gold); white-space: nowrap;
+  }
+  td { padding: 0.55rem 0.85rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  td.yr { color: var(--teal); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  td.name { font-weight: 600; white-space: nowrap; }
+
+  .check { list-style: none; padding-left: 0; }
+  .check li { padding-left: 1.6rem; position: relative; }
+  .check li::before {
+    content: "◈"; position: absolute; left: 0.2rem; color: var(--gold); font-size: 0.85rem; top: 0.15rem;
+  }
+
+  footer { margin-top: 4rem; border-top: 3px double var(--gold); padding-top: 1.25rem; color: var(--ink-soft); font-size: 0.85rem; }
+  footer a { color: var(--teal); }
+  a { color: var(--teal); }
+  a:focus-visible, .chip:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+</style>
+
+<div class="wrap">
+<header class="hero">
+  <span class="eyebrow">Group Ironman (Hardcore) · Fresh Start · July 2026</span>
+  <h1>Fresh Tide</h1>
+  <p class="lede">A four-player gameplan built around everything OSRS added since your last group climbed the mountain — Varlamore, Sailing, and a new mid-game that barely resembles the old one. Destination: late-game PvM, with <strong>The Fractured Archive</strong> raid landing winter 2026 as the finish line to be ready for.</p>
+  <div class="hero-meta">
+    <span class="chip">4 players</span>
+    <span class="chip">~10–20h / week each</span>
+    <span class="chip">Hardcore = flavor, not a leash</span>
+    <span class="chip">Goal: raid-ready, not maxed</span>
+  </div>
+</header>
+
+<section>
+  <h2>What actually changed</h2>
+  <p>The route you took years ago — quest to Barrows gloves, grind Slayer for a whip and trident, suffer through Barrows RNG, solo your way to a raid — still works. But since 2022 the game grew a parallel spine of content that is <em>designed for groups</em>, front-loads fun bosses into the mid-game, and hands ironmen resources that used to be brutal to self-supply. The plan below is the old route with the new spine grafted on.</p>
+  <div class="table-scroll">
+  <table>
+    <tr><th>Content</th><th>Since</th><th>Why it changes your plan</th></tr>
+    <tr><td class="name">Guardians of the Rift</td><td class="yr">2022</td><td>Runecraft is no longer torture; the whole group's rune supply comes from here.</td></tr>
+    <tr><td class="name">Giants' Foundry</td><td class="yr">2022</td><td>Smithing minigame; fast levels and a colossal blade on the way.</td></tr>
+    <tr><td class="name">Tombs of Amascut</td><td class="yr">2022</td><td>A raid with a difficulty dial. Entry-mode ToA as a 4-stack is the most accessible first raid OSRS has ever had.</td></tr>
+    <tr><td class="name">Desert Treasure II</td><td class="yr">2023</td><td>Four bosses, best-in-slot rings, Virtus — the backbone of late-game solo PvM.</td></tr>
+    <tr><td class="name">Forestry</td><td class="yr">2023</td><td>Woodcutting is social and drops useful extras while you AFK together.</td></tr>
+    <tr><td class="name">Scurrius</td><td class="yr">2024</td><td>A real boss at ~40 combat with the best early melee XP in the game.</td></tr>
+    <tr><td class="name">Varlamore (3 chapters)</td><td class="yr">2024–25</td><td>A whole continent of low-to-mid content: Perilous Moons gear, Hunter Guild, Colossal Wyrm agility, Mixology, the Colosseum, and more.</td></tr>
+    <tr><td class="name">While Guthix Sleeps + Tormented Demons</td><td class="yr">2024</td><td>Demonbane weapons (Emberlight, Scorching bow) that hard-counter several of the newest bosses.</td></tr>
+    <tr><td class="name">The Hueycoatl</td><td class="yr">2024</td><td>A boss <em>built for groups</em>. Your first weekly group-boss night, at mid-game stats.</td></tr>
+    <tr><td class="name">Royal Titans</td><td class="yr">2025</td><td>A duo boss that drops two new prayers (Deadeye, Mystic Vigour) — permanent account upgrades at mid-game.</td></tr>
+    <tr><td class="name">Yama · Doom of Mokhaiotl</td><td class="yr">2025</td><td>New late-game bosses: Oathplate armour, Avernic treads. This is the PvM ceiling you're grinding toward.</td></tr>
+    <tr><td class="name">Sailing</td><td class="yr">Nov 2025</td><td>A brand-new skill none of you have touched, and an ironman resource goldmine: salvaged bars, planks, remote islands with herbs, ores, and unique fish.</td></tr>
+    <tr><td class="name">The Fractured Archive</td><td class="yr">Winter 2026</td><td>The next raid — a ToB-style boss rush. Launching roughly when this plan matures. Your target.</td></tr>
+  </table>
+  </div>
+</section>
+
+<section>
+  <h2>Group operating rules</h2>
+  <p>Four moderate-hours players fail as a group for boring logistical reasons, not gameplay ones. Agree on these before Tutorial Island:</p>
+  <ul>
+    <li><strong>One shared night per week</strong> is the heartbeat of the group: quest together early, boss together later. Everything else is solo-paced.</li>
+    <li><strong>Group storage etiquette:</strong> surplus goes in, needs come out, nobody hoards. Seeds, herbs, ores, and supplies belong to the group; uniques belong to whoever can use them <em>now</em> (progression order beats drop order).</li>
+    <li><strong>Everyone quests their own account.</strong> Roles below are about <em>surplus production</em>, not skipping requirements — late-game PvM gates (Song of the Elves, DT2, WGS) must be done by all four eventually.</li>
+    <li><strong>Install the tooling day one:</strong> RuneLite with the Group Ironman tracker plugin, a shared Discord channel with a wishlist/needs list, and the wiki's DPS calculator bookmarked.</li>
+  </ul>
+  <div class="callout hc">
+    <span class="label">Hardcore, casually</span>
+    <p>Since losing the shield is fine, don't let Hardcore warp the plan — no skipping Wintertodt or the Wilderness. One honest rule keeps it fun: nobody does obviously suicidal content while the group still has lives, and when the status finally falls, it falls to something worth telling the story about. Yama is a better epitaph than a Moss giant.</p>
+  </div>
+</section>
+
+<section>
+  <h2>The four seats</h2>
+  <p>Loose specializations — everyone still plays their own account, but each player owns one supply chain so the group compounds instead of duplicating effort. Assign by taste, not by force.</p>
+  <div class="roles">
+    <div class="role">
+      <span class="who">Seat 1</span>
+      <h4>The Farmer-Alchemist</h4>
+      <p>Rushes Farming and Herblore. Runs herbs for the whole group, feeds the storage with potions, and later runs Mastering Mixology for prepot devices. The group's supply line for every boss night.</p>
+    </div>
+    <div class="role">
+      <span class="who">Seat 2</span>
+      <h4>The Sailor</h4>
+      <p>Mains the new skill. Shipwreck salvaging turns into bars, nails, and planks; resource islands turn into ores, herbs, and fish nobody else has to gather. The group's Construction and Smithing budget lives on this account.</p>
+    </div>
+    <div class="role">
+      <span class="who">Seat 3</span>
+      <h4>The Slayer</h4>
+      <p>Pushes Slayer hardest. First to a whip, trident, black mask, and eventually the zenyte and Araxxor grinds. Feeds alchables and supplies back constantly — this seat funds the group.</p>
+    </div>
+    <div class="role">
+      <span class="who">Seat 4</span>
+      <h4>The Vanguard</h4>
+      <p>Quests aggressively and learns bosses first. Rushes Ancients, Piety, and barrows gloves, scouts each new boss mechanic, then teaches the other three on group night. Also owns Guardians of the Rift for runes.</p>
+    </div>
+  </div>
+</section>
+
+<section class="phase">
+  <div class="phase-head">
+    <span class="phase-tag">Phase I</span>
+    <div>
+      <h2>Foundations</h2>
+      <p class="phase-sub">Roughly months 1–2 · everyone to ~base 60 combat and the key unlocks</p>
+    </div>
+  </div>
+  <p>The early game is where new content changed the most. The old "chop trees and kill cows in silence" opening is gone if you want it to be.</p>
+
+  <h3>Week one, together</h3>
+  <ul class="check">
+    <li>Standard quest opening: Waterfall, Fight Arena, Tree Gnome Village, Witch's House, Vampyre Slayer — instant 40s combat without touching a chicken.</li>
+    <li><strong>Children of the Sun</strong> immediately — it's short and opens all of Varlamore: the quetzal transport network, the Hunter Guild, and the city banks.</li>
+    <li><strong>Pandemonium</strong> to unlock Sailing. Even non-Sailor seats want early levels for island access later.</li>
+    <li><strong>Scurrius</strong> from ~40 combat: your first boss as a group, days into the account. The rat bone weapons genuinely carry early melee training.</li>
+  </ul>
+
+  <h3>The new skilling loop</h3>
+  <ul>
+    <li><strong>Wintertodt</strong> (still king for Firemaking, loot feeds the Farmer) and <strong>Tempoross</strong> for Fishing — do them as a four-stack on a quiet world.</li>
+    <li><strong>Guardians of the Rift</strong> replaces the entire old Runecrafting problem. Vanguard runs it; the group never buys a rune again.</li>
+    <li><strong>Giants' Foundry</strong> from 15 Smithing — bring the Sailor's salvaged bars.</li>
+    <li><strong>Varlamore Thieving</strong> (wealthy citizens, then house looting) is absurdly good early gp and unlocks fast. Later, the ore and cannonball stalls quietly solve two classic ironman headaches.</li>
+    <li><strong>Hunter rumours</strong> at the Hunter Guild: Hunter XP plus loot crates full of herbs, seeds, and gems — a second supply line for the Farmer.</li>
+    <li><strong>Colossal Wyrm course</strong> at 50 Agility beats rooftops for rates and rewards, and you can chat while doing it side by side.</li>
+    <li>The old staples still apply: birdhouse runs from day one, kingdom of Miscellania as soon as Throne is done, fairy rings via Fairytale II, graceful via GotR or marks.</li>
+  </ul>
+
+  <div class="callout">
+    <span class="label">Phase I exit checklist</span>
+    <p>All four: ~base 60 combat, 43 Prayer, Ancient Magicks (Desert Treasure I), Ava's device, graceful, dragon defender started. Vanguard: barrows gloves. Farmer: herb runs on 3+ patches with quetzal/fairy ring routes. Sailor: skiff upgraded, salvage loop running. Slayer: black mask hunt underway.</p>
+  </div>
+</section>
+
+<section class="phase">
+  <div class="phase-head">
+    <span class="phase-tag">Phase II</span>
+    <div>
+      <h2>The new mid-game</h2>
+      <p class="phase-sub">Roughly months 3–6 · gear everyone through Varlamore, start weekly group bosses</p>
+    </div>
+  </div>
+  <p>This is the part of the game that didn't exist for your last group. The old mid-game was Barrows RNG and a Slayer desert. The new one is a chain of actual bosses, most of them group-friendly.</p>
+
+  <h3>Moons of Peril — the new Barrows</h3>
+  <p>Short quest line in, then farm it <em>as a group</em>. Better drop rates than Barrows, no supply cost (the dungeon feeds you), and the gear is the mid-game meta: <strong>Blood moon</strong> for melee, <strong>Eclipse moon + atlatl</strong> as a shockingly strong ranged setup, <strong>Blue moon</strong> for magic. Target: a full set per player, tailored to their combat style. This single grind outfits the whole squad.</p>
+
+  <h3>Permanent account upgrades</h3>
+  <ul>
+    <li><strong>Royal Titans</strong> — a duo boss, so run it as two pairs. The prayer scrolls (<strong>Deadeye</strong> and <strong>Mystic Vigour</strong>) are permanent upgrades every account wants before serious PvM.</li>
+    <li><strong>Fight Caves</strong> when ready — the fire cape is still the fire cape, and Eclipse atlatl makes it easier than it's ever been at this stat level.</li>
+    <li><strong>While Guthix Sleeps</strong> is a long quest but the payoff is huge: <strong>Tormented Demons</strong> drop the demonbane pieces (Emberlight, Scorching bow) that hard-counter Yama and Doom of Mokhaiotl later. Doing this in Phase II is the single best "new content" investment for your Phase III.</li>
+  </ul>
+
+  <h3>Weekly group-boss night comes alive</h3>
+  <ul>
+    <li><strong>The Hueycoatl</strong> — designed for exactly your situation: a 4-player boss with mid-game entry stats. Dragon hunter wand and hide upgrades along the way.</li>
+    <li><strong>Phantom Muspah</strong> after Secrets of the North — the best-designed solo mid boss of the era; learn it together on rotation, and the Venator bow pieces stack in group storage.</li>
+    <li><strong>Zulrah, Vorkath, Barrows</strong> — the classics still slot in here; Barrows is now the <em>side</em> grind rather than the main one.</li>
+    <li><strong>Entry-mode Tombs of Amascut</strong> as a four-stack the moment everyone has ~75s and a decent style each. Scaling invocations mean you raid <em>years</em> earlier in account progression than your old group could. Fang and Lightbearer are mid-game-reachable now.</li>
+  </ul>
+
+  <h3>Meanwhile, per seat</h3>
+  <ul>
+    <li>Slayer seat pushes for <strong>trident + whip</strong>, then the DT2 quest cape reqs. Cannon in Varlamore/Sailing thieving stalls keeps cannonballs flowing for everyone.</li>
+    <li>Farmer starts <strong>Mastering Mixology</strong> at 60 Herblore for prepot devices and reagent efficiency.</li>
+    <li>Sailor is deep enough for <strong>Barracuda Trials</strong> and higher-tier islands — rare logs, ores, and herbs straight into storage.</li>
+    <li>Vanguard learns <strong>Fortis Colosseum</strong> early waves for Sunfire fanatic pieces and echo crystals; the quiver stays a long-term flex goal.</li>
+  </ul>
+
+  <div class="callout">
+    <span class="label">Phase II exit checklist</span>
+    <p>All four: full Moons set for their style, both new prayers, fire cape, ToA entry clears on farm, ~base 80 combat. Group: Hueycoatl on weekly farm, WGS done by at least two players, Piety/Rigour/Augury unlocked or funded.</p>
+  </div>
+</section>
+
+<section class="phase">
+  <div class="phase-head">
+    <span class="phase-tag">Phase III</span>
+    <div>
+      <h2>Late-game PvM — the destination</h2>
+      <p class="phase-sub">Months 7+ · the content you rolled the group for</p>
+    </div>
+  </div>
+  <p>From here the guide stops being a route and becomes a menu. The goal was never to finish — it's to have three grinds running at once and a full boss calendar. Rough priority order:</p>
+
+  <h3>Desert Treasure II — assign the bosses</h3>
+  <p>The smartest 4-man play in the game: each player specializes in one DT2 boss (Vardorvis, Leviathan, Whisperer, Duke Sucellus), learns it deeply, and farms their vestige ring. Ingots and Virtus pieces flow to whoever needs them. Four players, four rings, one shared knowledge base — then swap teachers.</p>
+
+  <h3>The 2025 bosses — your new ceiling</h3>
+  <ul>
+    <li><strong>Yama</strong> — duo demon boss, so again: two pairs. Oathplate is the melee armour tier your old group never had, and your Phase II demonbane weapons shine here.</li>
+    <li><strong>Doom of Mokhaiotl</strong> — the delve boss. Push depth as far as your nerve holds; Avernic treads and the mage uniques are best-in-slot. This is the fight most likely to end your Hardcore status, and the correct response is to fight it anyway.</li>
+    <li><strong>Araxxor</strong> at 92 Slayer — the Slayer seat's crown: Noxious halberd and the Amulet of rancour.</li>
+    <li><strong>Nex</strong> as a four-stack once Frozen Prayers are in — a group-sized target that's very achievable for a coordinated four.</li>
+  </ul>
+
+  <h3>The solo mountains (optional, parallel)</h3>
+  <ul>
+    <li><strong>Corrupted Gauntlet</strong> for bowfa remains the great solo filter — but unlike your last account, the Eclipse atlatl and Venator bow mean ranged progression no longer <em>blocks</em> on it. Treat bowfa as a want, not a gate.</li>
+    <li><strong>Chambers of Xeric</strong> and <strong>Theatre of Blood</strong> scale fine for your stack and remain the tbow/scythe lottery. CoX in particular is comfortable 4-man content.</li>
+    <li><strong>Fortis Colosseum</strong> full clear for Dizana's quiver — the prestige solo goal of the era.</li>
+  </ul>
+
+  <div class="callout">
+    <span class="label">The finish line</span>
+    <p><strong>The Fractured Archive</strong> — the new raid, a boss-rush in the vein of ToB — is slated for winter 2026, right about when this plan reaches maturity. Set it as the group's explicit target: four players, raid-ready on launch week, learning a brand-new raid blind together with nobody on the wiki ahead of you. That's the experience your first group never got to have.</p>
+  </div>
+</section>
+
+<section>
+  <h2>A sample week (moderate hours)</h2>
+  <div class="table-scroll">
+  <table>
+    <tr><th>Slot</th><th>What</th><th>Why it works</th></tr>
+    <tr><td class="name">Group night (2–3h)</td><td>Phase I: quests + Scurrius/Wintertodt · Phase II: Hueycoatl + ToA · Phase III: raid prep, Nex, pair bosses</td><td>The one fixed appointment. Everything else flexes around real life.</td></tr>
+    <tr><td class="name">Daily 20 min</td><td>Herb run, birdhouses, kingdom check, Hunter rumour</td><td>Compounding passive income across four accounts is the group's real engine.</td></tr>
+    <tr><td class="name">Solo sessions</td><td>Your seat's grind (Slayer / Sailing / Farming-Herblore / quest-and-learn)</td><td>Progress feels personal, but every hour feeds shared storage.</td></tr>
+    <tr><td class="name">Duo pickups</td><td>Royal Titans, later Yama, whenever any two are online</td><td>The 2025 duo bosses are perfect "only two of us are on tonight" content.</td></tr>
+  </table>
+  </div>
+</section>
+
+<footer>
+  <p>Built July 2026 for a fresh 4-man (H)GIM. Verify current details on the <a href="https://oldschool.runescape.wiki/w/Ironman_guide">OSRS Wiki Ironman guide</a>, <a href="https://oldschool.runescape.wiki/w/Ironman_Guide/Sailing">Sailing ironman guide</a>, and <a href="https://oldschool.runescape.wiki/w/Upcoming_updates">upcoming updates</a> — release dates for The Fractured Archive and autumn content may shift. Boss stat recommendations are deliberately loose; you're playing for fun, not for the spreadsheet.</p>
+</footer>
+</div>
